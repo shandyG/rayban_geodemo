@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>防災マップ</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <main id="app">
+    <section class="hud" aria-label="AR marker HUD">
+      <div id="startupGate" class="startup-gate" role="dialog" aria-modal="true" aria-labelledby="startupTitle">
+        <div class="startup-card">
+          <h1 id="startupTitle">防災マップを起動</h1>
+          <p>Meta Ray-Ban Displayで使用するGPSとIMUを先に設定します。</p>
+          <button id="startupPermissionBtn" type="button" autofocus>GPSとIMUを設定して起動</button>
+          <p id="startupError" class="startup-error" aria-live="assertive"></p>
+        </div>
+      </div>
+      <div class="topbar">
+        <span id="mode" class="app-status">1人称 ・ 現在地: 取得中</span>
+      </div>
+
+      <div id="compass" class="compass">方位 --°</div>
+      <div id="spaceFocus" class="space-focus is-focused" role="button" tabindex="0" aria-label="視界中央フォーカス"></div>
+      <div id="radar" class="radar" aria-hidden="true"></div>
+      <div id="markerLayer" class="marker-layer"></div>
+      <section id="thirdPersonMap" class="third-map" aria-label="3人称マップ" hidden>
+        <div class="map-shell">
+          <div class="map-title">防災マップ</div>
+          <div id="mapSelectedTitle" class="map-selected-title" aria-live="polite">マーカー未選択</div>
+          <div class="map-stage">
+            <div id="baseMap" class="base-map" aria-hidden="true"></div>
+            <div class="map-grid"></div>
+            <div class="map-range r1">25m</div>
+            <div class="map-range r2">50m</div>
+            <div class="map-range r3">100m</div>
+            <div id="mapMarkerLayer" class="map-marker-layer"></div>
+            <div id="mapUser" class="map-user"><span class="map-user-arrow" aria-hidden="true"></span><span class="map-user-core" aria-hidden="true"></span></div>
+          </div>
+          <div id="mapLegend" class="map-legend">赤: 投稿/危険・青: 現在地・矢印: 向き</div>
+          <pre id="debugPanel" class="debug-panel" aria-label="debug status"></pre>
+        </div>
+      </section>
+      <div class="reticle" aria-hidden="true">+</div>
+      <div id="selectionPulse" class="selection-pulse" aria-hidden="true"></div>
+      <div id="loadingOverlay" class="loading-overlay" hidden role="status" aria-live="assertive" aria-busy="true">
+        <div class="loading-card">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <strong id="loadingTitle">処理中…</strong>
+          <span id="loadingMessage">そのままお待ちください</span>
+        </div>
+      </div>
+
+      <aside id="detailPanel" class="detail-panel" hidden>
+        <button id="closeDetail" class="close" type="button">×</button>
+        <p class="eyebrow">選択中</p>
+        <h1 id="detailTitle"></h1>
+        <a id="detailImageLink" class="detail-image-link" target="_blank" rel="noopener noreferrer" hidden>
+          <img id="detailImage" class="detail-image" alt="投稿画像" />
+        </a>
+        <p id="detailDistance"></p>
+        <p id="detailBody"></p>
+        <p id="detailSource" class="source"></p>
+        <div id="reviewActions" class="review-actions">
+          <button id="approveMarker" class="review-button approve" type="button">承認</button>
+          <button id="rejectMarker" class="review-button reject" type="button">拒否</button>
+          <span id="reviewMessage" class="review-message" aria-live="polite"></span>
+        </div>
+      </aside>
+
+      <footer class="controls band-only">
+        <div id="interactionHint" class="gesture-hint" aria-live="polite" hidden></div>
+        <button id="permissionBtn" class="focus-control" data-focus-zone="permission" type="button">GPS/IMU設定</button>
+        <button id="modeToggleBtn" class="focus-control" data-focus-zone="mode" type="button">3人称マップ</button>
+      </footer>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="markers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
